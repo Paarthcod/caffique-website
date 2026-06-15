@@ -1,4 +1,4 @@
-
+require('dotenv').config();
 console.log("THIS IS MY REAL SERVER FILE");
 
 const express = require("express");
@@ -27,7 +27,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // 🔥 CONNECT TO MONGODB
-mongoose.connect("mongodb://127.0.0.1:27017/caffiqueDB")
+mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("MongoDB Connected Successfully ☕"))
 .catch((err) => console.log("MongoDB Error:", err));
 
