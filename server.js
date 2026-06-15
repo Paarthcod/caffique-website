@@ -8,7 +8,7 @@ const cors = require("cors");
 
 const User = require("./models/user");
 const Cart = require("./models/Cart"); // ✅ IMPORTANT
-const Order = require("./models/order");
+const Order = require("./models/Order");
 const app = express();
 const Razorpay = require("razorpay");
 
