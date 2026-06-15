@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reserve Table | Caffique</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reserve.css">
+
+
+</head>
+
+<body>
+<header>
+
+<div class="auth-left" id="authArea">
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</div>
+
+<div class="brand-center">Caffique</div>
+
+<div class="logo-right">
+<img src="photo/logo.png" alt="Caffique Logo" />
+</div>
+
+</header>
+
+
+
+<section class="reserve">
+
+<h2>Reserve a Table</h2>
+<p>Book your perfect coffee experience with us.</p>
+
+<form class="reserve-form">
+
+<input id="name" type="text" placeholder="Full Name" required>
+<input id="email" type="email" placeholder="Email Address" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+
+<div class="form-group">
+<input id="date" type="date" required>
+<input id="time" type="time" required>
+</div>
+
+<select id="guests" required>
+<option value="">Number of Guests</option>
+<option>1 Person</option>
+<option>2 People</option>
+<option>3 People</option>
+<option>4 People</option>
+<option>5+ People</option>
+</select>
+
+<button type="button" class="reserve-btn" onclick="submitReservation()">
+Reserve Now
+</button>
+
+</form>
+
+<!-- Reservation Success Modal -->
+<div id="reservationModal" class="success-modal">
+  <div class="success-box">
+    <h2>☕ Table Reserved!</h2>
+    <p>Your booking is confirmed successfully.</p>
+    <p>Thank you for choosing Caffique ✨</p>
+
+    <button onclick="closeReservationModal()" class="ok-btn">
+      OK
+    </button>
+  </div>
+</div>
+
+</section>
+
+<footer>
+  <div>
+    <h4>Caffique</h4>
+    <p>Luxury Coffee House</p>
+    <p>Crafted with passion & elegance.</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p><a href="index.html">Home</a></p>
+    <p><a href="menu.html">Menu</a></p>
+    <p><a href="reserve.html">Reservation</a></p>
+    <p><a href="contact.html">Contact</a></p>
+  </div>
+
+  <div>
+    <h4>Contact</h4>
+    <p>Mumbai, India</p>
+    <p>+91 90000 00000</p>
+    <p>hello@caffique.com</p>
+  </div>
+</footer>
+ <div class="cursor-glow"></div>
+ <script>
+async function submitReservation() {
+
+  console.log("clicked");   // debug
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    guests: document.getElementById("guests").value
+  };
+
+  console.log("sending:", data);
+
+  const res = await fetch("http://localhost:5000/api/reserve", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  console.log(result);
+
+  if(result.success){
+  document.getElementById("reservationModal").classList.add("active");
+}
+}
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+document.getElementById("authArea").innerHTML = `
+<div class="welcome-box">
+
+<a href="index.html" class="home-btn">Home</a>
+
+<span>Welcome, ${user.name}</span>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+`;
+}
+
+function logout(){
+localStorage.removeItem("user");
+window.location.reload();
+}
+
+function closeReservationModal() {
+  document.getElementById("reservationModal").classList.remove("active");
+  window.location.href = "index.html";
+}
+
+ </script>
+
+ <script>
+const glow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function moveGlow() {
+  glow.style.left = mouseX + "px";
+  glow.style.top = mouseY + "px";
+  requestAnimationFrame(moveGlow);
+}
+
+moveGlow();
+
+</script>
+<div id="chatbot-container"></div>
+
+<script>
+fetch("chatbot.html")
+.then(res=>res.text())
+.then(data=>{
+document.getElementById("chatbot-container").innerHTML = data;
+});
+</script>
+
+<script src="chatbot.js"></script>
+</body>
+</html>

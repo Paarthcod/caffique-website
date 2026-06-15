@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caffique | Luxury Coffee House</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="coffee.css">
+     <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header>
+  <div class="auth-left" id="authArea">
+  <a href="#" id="headerLogin">Login</a>
+  <a href="#" id="headerSignup">Sign Up</a>
+</div>
+
+  <div class="brand-center">Caffique</div>
+ <div class="logo-cart">
+  <div class="logo-right">
+    <img src="photo/logo.png" alt="Caffique Logo" />
+  </div>
+
+
+</div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+
+  <!-- VIDEO BACKGROUND -->
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="photo/bg.mp4" type="video/mp4">
+  </video>
+
+  <!-- CONTENT -->
+  <div class="hero-content">
+    <h1>Welcome to Caffique</h1>
+    <p>A luxury coffee experience crafted for true connoisseurs.</p>
+
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn primary">Explore Our Menu</a>
+      <a href="offer.html" class="btn">Special Offers</a>
+      <a href="reserve.html" class="btn">Reserve a Table</a>
+      <a href="contact.html" class="btn">Contact Us</a>
+    </div>
+  </div>
+
+</section>
+<!-- ================= AUTH SECTION ================= -->
+<section class="auth-section" id="authSection">
+
+<div class="auth-wrapper">
+
+<div class="auth-card">
+
+<!-- Toggle -->
+<div class="auth-toggle">
+<button id="loginToggle" class="active">Login</button>
+<button id="signupToggle">Sign Up</button>
+</div>
+
+<!-- LOGIN -->
+<form id="loginForm" class="auth-form active-form">
+
+<div class="input-group">
+<input type="email" id="loginEmail" required>
+<label>Email Address</label>
+</div>
+
+<div class="input-group">
+<input type="password" id="loginPassword" required>
+<label>Password</label>
+</div>
+
+<div class="captcha-container">
+
+<div class="captcha-text" id="captchaText"></div>
+
+<button type="button" class="captcha-refresh"
+onclick="generateCaptcha()">↻</button>
+
+</div>
+
+<div class="input-group">
+<input type="text" id="captchaInput" required>
+<label>Enter Captcha</label>
+</div>
+
+<button type="submit" class="auth-btn">
+Login
+</button>
+
+<p id="loginMessage" class="auth-message"></p>
+
+</form>
+
+<!-- SIGNUP -->
+<form id="signupForm" class="auth-form">
+
+<div class="input-group">
+<input type="text" id="signupName" required>
+<label>Full Name</label>
+</div>
+
+<div class="input-group">
+<input type="email" id="signupEmail" required>
+<label>Email Address</label>
+</div>
+
+<div class="input-group">
+<input type="password" id="signupPassword" required>
+<label>Password</label>
+</div>
+
+<div class="input-group">
+<input type="password" id="confirmPassword" required>
+<label>Confirm Password</label>
+</div>
+
+<button type="submit" class="auth-btn">
+Create Account
+</button>
+
+<p id="signupMessage" class="auth-message"></p>
+
+</form>
+
+</div>
+</div>
+</section>
+<!-- ================= FEATURES ================= -->
+<section class="features">
+  <div class="card">
+    <h3>Premium Beans</h3>
+    <p>Handpicked beans from elite farms, roasted to perfection for rich aroma and depth.</p>
+  </div>
+
+  <div class="card">
+    <h3>Artisan Brewing</h3>
+    <p>Every cup is prepared by expert baristas blending tradition with modern technique.</p>
+  </div>
+
+  <div class="card">
+    <h3>Luxury Ambience</h3>
+    <p>A refined space designed for business meetings, quiet moments, and elegant gatherings.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="features">
+  <div class="card">
+    <h3>About Caffique</h3>
+    <p>Caffique is a premium coffee house dedicated to delivering an elegant café experience with world-class coffee, refined ambience, and exceptional service.</p>
+  </div>
+  <div class="card">
+    <h3>Our Philosophy</h3>
+    <p>We believe coffee is an art. From bean selection to brewing, every step is crafted with precision and passion.</p>
+  </div>
+  <div class="card">
+    <h3>Freshly Baked</h3>
+    <p>Pair your coffee with our handcrafted desserts and bakery items prepared fresh every day.</p>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu">
+  <h2>Signature Selection</h2>
+
+  <div class="menu-grid">
+
+    <div class="menu-item">
+      <img src="photo/ESPRESSO.png">
+      <h4>Classic Espresso</h4>
+      <span>₹180</span>
+      
+    </div>
+
+    <div class="menu-item">
+      <img src="photo/LATTE.png">
+      <h4>Caffique Latte</h4>
+      <span>₹220</span>
+      
+    </div>
+
+    <div class="menu-item">
+      <img src="photo/CUPPACCNIO.png">
+      <h4>Caramel Cappuccino</h4>
+      <span>₹240</span>
+    
+    </div>
+
+    <div class="menu-item">
+      <img src="photo/COLD BREW.png">
+      <h4>Cold Brew Reserve</h4>
+      <span>₹260</span>
+      
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div>
+    <h4>Caffique</h4>
+    <p>Luxury Coffee House</p>
+    <p>Crafted with passion & elegance.</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p><a href="index.html">Home</a></p>
+    <p><a href="menu.html">Menu</a></p>
+    <p><a href="reserve.html">Reservation</a></p>
+    <p><a href="contact.html">Contact</a></p>
+  </div>
+
+  <div>
+    <h4>Contact</h4>
+    <p>Mumbai, India</p>
+    <p>+91 90000 00000</p>
+    <p>hello@caffique.com</p>
+  </div>
+</footer>
+
+<script>
+// ================= CAPTCHA =================
+let captchaCode = "";
+
+function generateCaptcha() {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  captchaCode = "";
+  for (let i = 0; i < 6; i++) {
+    captchaCode += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  document.getElementById("captchaText").innerText = captchaCode;
+}
+generateCaptcha();
+
+// ================= TOGGLE =================
+const loginToggle = document.getElementById("loginToggle");
+const signupToggle = document.getElementById("signupToggle");
+const loginFormUI = document.getElementById("loginForm");
+const signupFormUI = document.getElementById("signupForm");
+
+loginToggle.addEventListener("click", () => {
+  loginToggle.classList.add("active");
+  signupToggle.classList.remove("active");
+  loginFormUI.classList.add("active-form");
+  signupFormUI.classList.remove("active-form");
+});
+
+signupToggle.addEventListener("click", () => {
+  signupToggle.classList.add("active");
+  loginToggle.classList.remove("active");
+  signupFormUI.classList.add("active-form");
+  loginFormUI.classList.remove("active-form");
+});
+
+// ================= LOGIN =================
+loginFormUI.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const userCaptcha = document.getElementById("captchaInput").value;
+
+  if (userCaptcha !== captchaCode) {
+    document.getElementById("loginMessage").style.color = "red";
+    document.getElementById("loginMessage").innerText = "Captcha Incorrect ❌";
+    generateCaptcha();
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      document.getElementById("loginMessage").style.color = "green";
+      document.getElementById("loginMessage").innerText = "Login Successful ☕";
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    } else {
+      document.getElementById("loginMessage").style.color = "red";
+      document.getElementById("loginMessage").innerText = data.message;
+    }
+
+  } catch (error) {
+    document.getElementById("loginMessage").style.color = "red";
+    document.getElementById("loginMessage").innerText = "Server Error";
+  }
+});
+
+// ================= SIGNUP =================
+signupFormUI.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    document.getElementById("signupMessage").style.color = "red";
+    document.getElementById("signupMessage").innerText = "Passwords do not match ❌";
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      document.getElementById("signupMessage").style.color = "green";
+      document.getElementById("signupMessage").innerText = "Account Created Successfully 🎉";
+
+      signupFormUI.reset();
+    } else {
+      document.getElementById("signupMessage").style.color = "red";
+      document.getElementById("signupMessage").innerText = data.message;
+    }
+
+  } catch (error) {
+    document.getElementById("signupMessage").style.color = "red";
+    document.getElementById("signupMessage").innerText = "Server Error";
+  }
+});
+// Header Login Scroll
+document.getElementById("headerLogin").addEventListener("click", function(e) {
+  e.preventDefault();
+  document.getElementById("authSection").scrollIntoView({ behavior: "smooth" });
+
+  loginToggle.click(); // switch to login form
+});
+
+// Header Signup Scroll
+document.getElementById("headerSignup").addEventListener("click", function(e) {
+  e.preventDefault();
+  document.getElementById("authSection").scrollIntoView({ behavior: "smooth" });
+
+  signupToggle.click(); // switch to signup form
+});
+// ================= HEADER AUTH CONTROL =================
+
+function updateHeader() {
+  const authArea = document.getElementById("authArea");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (user) {
+    authArea.innerHTML = `
+      <span style="color:#c79a5a; font-weight:600;">
+        Welcome, ${user.name}
+      </span>
+      <a href="#" id="logoutBtn" style="margin-left:15px;">Logout</a>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      localStorage.removeItem("user");
+      window.location.reload();
+    });
+  }
+}
+
+// Run on page load
+updateHeader();
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${index * 0.1}s`;
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".card, .menu-item").forEach(el => {
+  observer.observe(el);
+});
+document.addEventListener("mousemove", e => {
+  const glow = document.querySelector(".cursor-glow");
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+window.addEventListener("scroll", () => {
+  const hero = document.querySelector(".hero");
+  let offset = window.scrollY;
+  hero.style.backgroundPositionY = offset * 0.5 + "px";
+});
+</script>
+<div class="cursor-glow"></div>
+<div id="chatbot-container"></div>
+
+<script>
+fetch("chatbot.html")
+.then(res=>res.text())
+.then(data=>{
+document.getElementById("chatbot-container").innerHTML = data;
+});
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>

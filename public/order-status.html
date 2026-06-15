@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Status</title>
+<link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+<div class="status-container">
+
+<h1>Your Order Status</h1>
+
+<div class="status-card">
+
+<div class="step" id="pending">Order Received</div>
+<div class="step" id="preparing">Preparing</div>
+<div class="step" id="ready">Ready</div>
+<div class="step" id="completed">Completed</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function loadStatus(){
+
+const id = localStorage.getItem("lastOrder");
+
+console.log("ORDER ID:", id);
+
+if(!id){
+console.log("No order ID");
+return;
+}
+
+const res = await fetch("/api/order/status/"+id);
+const order = await res.json();
+
+console.log("ORDER DATA:", order);
+
+// 🔥 SAFETY CHECK
+if(!order || !order.status){
+console.log("Order not found or status missing");
+return;
+}
+
+// remove all active
+document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+
+const steps = ["pending","preparing","ready","completed"];
+
+const current = order.status.toLowerCase();
+
+const index = steps.indexOf(current);
+if(index === -1){
+  console.log("Invalid status:", current);
+  return;
+}
+
+document.querySelectorAll(".step").forEach(s=>{
+  s.classList.remove("active","completed");
+});
+
+steps.forEach((step,i)=>{
+  const el = document.getElementById(step);
+
+  if(i < index){
+    el.classList.add("completed");
+  }
+  else if(i === index){
+    el.classList.add("active");
+  }
+});
+}
+loadStatus();
+setInterval(loadStatus,2000);
+
+
+</script>
+<div class="cursor-glow"></div>
+ <script>
+const glow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function moveGlow() {
+  glow.style.left = mouseX + "px";
+  glow.style.top = mouseY + "px";
+  requestAnimationFrame(moveGlow);
+}
+
+moveGlow();
+</script>
+</body>
+</html>

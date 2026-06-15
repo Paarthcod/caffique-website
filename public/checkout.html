@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caffique Checkout</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <div id="toast-container"></div>
+<section class="checkout-section">
+
+  <div class="checkout-container">
+
+    <h1 class="checkout-title">
+      Secure Checkout <span>☕</span>
+    </h1>
+
+    <div class="checkout-grid">
+
+      <!-- LEFT SIDE – CART ITEMS -->
+      <div class="checkout-card items-card">
+        <h3>Your Order</h3>
+        <div id="cartItems" class="cart-items-list"></div>
+      </div>
+
+      <!-- RIGHT SIDE – SUMMARY -->
+      <div class="checkout-card summary-card">
+
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>₹<span id="subtotal">0</span></span>
+        </div>
+
+        <div class="summary-row">
+          <span>Tax (5%)</span>
+          <span>₹<span id="tax">0</span></span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span>₹<span id="total">0</span></span>
+        </div>
+
+        <div class="customer-info">
+          <input type="text" id="customerName" placeholder="Full Name" required>
+          <input type="text" id="phoneNumber" placeholder="Phone Number" required>
+        </div>
+
+
+  <button class="place-order-btn" onclick="openPaymentChoice()">
+Pay Now
+</button>
+<div id="paymentChoice" class="payment-choice hidden">
+  <div class="payment-popup">
+
+    <h3>Select Payment Method</h3>
+
+    <button onclick="payOnline()" class="online-btn">
+      Pay Online
+    </button>
+
+    <button onclick="cashOnDelivery()" class="cash-btn">
+      Cash on Delivery
+    </button>
+
+  </div>
+</div>
+
+
+</div>
+
+
+<script>
+// ================= LOAD CART =================
+async function loadCart() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  const response = await fetch(`/api/cart/${user.id}`);
+  const cart = await response.json();
+
+  const cartDiv = document.getElementById("cartItems");
+  cartDiv.innerHTML = "";
+
+  if (!cart.items || cart.items.length === 0) {
+    cartDiv.innerHTML = "<p class='empty-cart'>Your cart is empty ☕</p>";
+    return;
+  }
+
+  let subtotal = 0;
+
+  cart.items.forEach(item => {
+    const total = item.price * item.quantity;
+    subtotal += total;
+
+    cartDiv.innerHTML += `
+      <div class="cart-item-row">
+        <p>${item.name} x${item.quantity}</p>
+        <span>₹${total}</span>
+      </div>
+    `;
+  });
+
+  const tax = subtotal * 0.05;
+  const total = subtotal + tax;
+
+  document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+  document.getElementById("tax").innerText = tax.toFixed(2);
+  document.getElementById("total").innerText = total.toFixed(2);
+}
+
+loadCart();
+
+// ================= APPLY OFFER =================
+function applyOffer() {
+  const code = document.getElementById("offerCode").value.trim();
+
+  if (code === "CAFFIQUE10") {
+    discount = 0.10;
+    alert("Offer Applied ✅ 10% Discount");
+  } else {
+    discount = 0;
+    alert("Invalid Offer Code ❌");
+  }
+
+  renderCart();
+}
+
+// ================= PLACE ORDER =================
+async function placeOrder() {
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+const name = document.getElementById("customerName").value;
+const phone = document.getElementById("phoneNumber").value;
+
+if (!name || !phone) {
+alert("Please enter name and phone number");
+return;
+}
+
+const paymentMethod = "cash";
+
+const response = await fetch("/api/order/create", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+userId: user.id,
+customerName: name,
+phoneNumber: phone,
+paymentMethod: paymentMethod
+})
+});
+
+const data = await response.json();
+
+if (response.ok) {
+
+localStorage.setItem("lastOrder", data.order._id); // 🔥 ADD THIS
+
+document.getElementById("orderModal").classList.add("active");
+
+loadCart();
+
+}
+else {
+alert(data.message);
+}
+function goToStatus(){
+window.location.href = "order-status.html";
+}
+}
+function closeModal() {
+  document.getElementById("orderModal").classList.remove("active");
+  window.location.href = "index.html";
+}
+function selectPayment(method, element) {
+  document.querySelectorAll('.payment-method').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  element.classList.add('active');
+
+  document.querySelector(`input[value="${method}"]`).checked = true;
+
+  const cardForm = document.getElementById("cardForm");
+  const upiForm = document.getElementById("upiForm");
+
+  if (method === "card") {
+    cardForm.classList.remove("hidden");
+    upiForm.classList.add("hidden");
+  } else {
+    cardForm.classList.add("hidden");
+    upiForm.classList.remove("hidden");
+  }
+
+  
+}
+
+async function startRazorpay(){
+
+const total = document.getElementById("total").innerText;
+
+const res = await fetch("/api/payment/create", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({ amount: total })
+});
+
+const order = await res.json();
+
+var options = {
+key: "rzp_test_SbMVOeTunyULyg",
+amount: order.amount,
+currency: "INR",
+order_id: order.id,
+
+name: "Caffique",
+
+handler: function (response) {
+showToast("Payment successful! Your order is being prepared ☕", "success");
+placeOrder();
+}
+
+};
+
+var rzp = new Razorpay(options);
+rzp.open();
+
+}
+
+function openPaymentChoice(){
+document.getElementById("paymentChoice").classList.remove("hidden");
+}
+
+function cashOnDelivery(){
+document.getElementById("paymentChoice").classList.add("hidden");
+placeOrder();
+}
+
+function payOnline(){
+document.getElementById("paymentChoice").classList.add("hidden");
+startRazorpay();
+}
+function showToast(message, type = "success") {
+  const container = document.getElementById("toast-container");
+
+  const toast = document.createElement("div");
+  toast.classList.add("toast", type);
+
+  toast.innerHTML = `
+    <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+
+  // auto remove after 3 sec
+  setTimeout(() => {
+    toast.classList.add("hide");
+    setTimeout(() => {
+      toast.remove();
+    }, 400);
+  }, 3000);
+}
+</script>
+</div>
+ <div class="cursor-glow"></div>
+ <script>
+const glow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function moveGlow() {
+  glow.style.left = mouseX + "px";
+  glow.style.top = mouseY + "px";
+  requestAnimationFrame(moveGlow);
+}
+
+moveGlow();
+</script>
+<!-- ===== SUCCESS MODAL ===== -->
+<div id="orderModal" class="order-modal">
+  <div class="order-modal-content">
+
+    <div class="success-icon">☕</div>
+
+    <h2>Order Placed Successfully</h2>
+    <p>Your coffee is being prepared with care ✨</p>
+    <button onclick="goToTrack()" class="track-btn">
+  <span>Track Order</span>
+</button>
+
+<script>
+function goToTrack(){
+window.location.href = "/order-status.html";
+}
+</script>
+
+  </div>
+</div>
+</body>
+</html>

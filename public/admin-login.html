@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<link rel="stylesheet" href="admin.login.css">
+ <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body class="admin-body">
+
+<div class="admin-login-container">
+
+  <div class="admin-login-card">
+
+    <h2>Caffique Admin</h2>
+    <p class="sub-text">Secure access panel</p>
+
+    <div class="input-group">
+      <input type="text" id="username" required>
+      <label>Username</label>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" required>
+      <label>Password</label>
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+
+    <p id="errorMsg" class="error-msg"></p>
+
+  </div>
+
+</div>
+<script>
+function login(){
+
+const user = document.getElementById("username").value;
+const pass = document.getElementById("password").value;
+const error = document.getElementById("errorMsg");
+
+if(user === "admin" && pass === "caffique123"){
+  localStorage.setItem("admin","true");
+  window.location.href = "admin.html";
+}else{
+  error.innerText = "❌ Invalid credentials";
+}
+}
+</script>
+
+</body>
+</html>

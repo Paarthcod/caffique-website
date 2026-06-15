@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Caffique Admin</title>
+<link rel="stylesheet" href="admin.css">
+ <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<div class="admin-header">
+<h1>Caffique Control Panel</h1>
+<button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3 id="totalOrders">0</h3>
+<p>Total Orders</p>
+</div>
+
+<div class="stat-card">
+<h3 id="pendingOrders">0</h3>
+<p>Pending</p>
+</div>
+<div class="stat-card">
+  <h3 id="preparingOrders">0</h3>
+  <p>Preparing</p>
+</div>
+<div class="stat-card">
+<h3 id="readyOrders">0</h3>
+<p>Ready</p>
+</div>
+<div class="stat-card">
+  <h3 id="completedOrders">0</h3>
+  <p>Completed</p>
+</div>
+</div>
+
+<div class="orders-grid" id="orders"></div>
+
+</div>
+
+<div class="admin-glow"></div>
+
+<script>
+
+if(localStorage.getItem("admin") !== "true"){
+window.location.href="admin-login.html";
+}
+// 🔥 ADD HERE (top of script)
+const getStatusClass = (status)=>{
+  if(status==="Pending") return "status-pending";
+  if(status==="Preparing") return "status-preparing";
+  if(status==="Ready") return "status-ready";
+  if(status==="Completed") return "status-completed";
+  return "";
+};
+async function loadOrders(){
+
+const res = await fetch("http://localhost:5000/api/admin/orders");
+const orders = await res.json();
+
+const container = document.getElementById("orders");
+container.innerHTML = "";
+
+let pending = 0;
+let preparing = 0;
+let ready = 0;
+let completed = 0;
+orders.sort((a,b)=>{
+  const orderPriority = {
+    "Pending": 1,
+    "Preparing": 2,
+    "Ready": 3,
+    "Completed": 4
+  };
+  return orderPriority[a.status] - orderPriority[b.status];
+});
+
+orders.forEach(order => {
+
+  // ✅ COUNT
+  if(order.status === "Pending") pending++;
+  else if(order.status === "Preparing") preparing++;
+  else if(order.status === "Ready") ready++;
+  else if(order.status === "Completed") completed++;
+
+  // ✅ RENDER
+  container.innerHTML += `
+  <div class="order-card">
+
+    <div class="order-top">
+      <h3>${order.customerName}</h3>
+      <span class="status ${getStatusClass(order.status)}">
+  ${order.status || "Pending"}
+</span>
+    </div>
+
+    <p>📞 ${order.phoneNumber}</p>
+    <p>💳 ${order.paymentMethod}</p>
+
+    <div class="order-actions">
+      <button onclick="updateStatus('${order._id}','Preparing')" class="prep">Preparing</button>
+      <button onclick="updateStatus('${order._id}','Ready')" class="ready">Ready</button>
+      <button onclick="updateStatus('${order._id}','Completed')" class="done">Completed</button>
+    </div>
+
+  </div>
+  `;
+
+});
+
+
+document.getElementById("totalOrders").innerText = orders.length;
+document.getElementById("pendingOrders").innerText = pending;
+document.getElementById("preparingOrders").innerText = preparing;
+document.getElementById("readyOrders").innerText = ready;
+document.getElementById("completedOrders").innerText = completed;
+}
+
+async function updateStatus(id,status){
+  console.log("CLICKED:", id, status);
+
+  await fetch("http://localhost:5000/api/admin/status",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body: JSON.stringify({id,status})
+  });
+
+  loadOrders(); // refresh immediately
+  
+}
+
+
+
+function logout(){
+localStorage.removeItem("admin");
+window.location.href="admin-login.html";
+}
+
+loadOrders();
+setInterval(loadOrders, 2000);
+</script>
+
+</body>
+</html>

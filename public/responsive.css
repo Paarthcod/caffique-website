@@ -1,0 +1,69 @@
+@media (max-width: 768px) {
+
+  header {
+    height: auto;
+    padding: 20px 15px;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+  }
+
+  .auth-left {
+    position: static;
+    transform: none;
+    width: 100%;
+    min-width: auto;
+    max-width: 100%;
+    padding: 12px;
+    justify-content: center;
+    border-radius: 14px;
+  }
+
+  .welcome-box {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .home-btn,
+  .welcome-box a:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-center {
+    font-size: 30px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .logo-right {
+    position: static;
+    margin: 0;
+  }
+
+  .logo-right img {
+    height: 90px;
+    margin: 0;
+  }
+
+  .contact-form,
+  .reserve-form,
+  .auth-card,
+  .offers-grid,
+  .menu-grid {
+    width: 100%;
+  }
+
+  .form-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .reserve-btn,
+  .auth-btn,
+  .send-btn {
+    width: 100%;
+  }
+}

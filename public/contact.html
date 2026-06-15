@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Caffique</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contact.css">
+ <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+<header>
+
+<div class="auth-left" id="authArea">
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Sign Up</a>
+</div>
+
+<div class="brand-center">Caffique</div>
+
+<div class="logo-right">
+<img src="photo/logo.png" alt="Caffique Logo" />
+</div>
+
+</header>
+
+
+
+<section class="contact">
+
+<h2>Contact Us</h2>
+<p>We’d love to hear from you! Reach out for any inquiries or assistance.</p>
+
+<div class="contact-info">
+
+<div class="info-box">
+<h3>Visit Us</h3>
+<p>Mumbai, India<br>Luxury Coffee Street</p>
+</div>
+
+<div class="info-box">
+<h3>Call Us</h3>
+<p>+91 90000 00000</p>
+</div>
+
+<div class="info-box">
+<h3>Email Us</h3>
+<p>hello@caffique.com</p>
+</div>
+
+</div>
+
+<form class="contact-form" id="contactForm">
+
+<div class="input-group">
+  <input type="text" id="name" required>
+  <label>Full Name</label>
+</div>
+
+<div class="input-group">
+  <input type="email" id="email" required>
+  <label>Email Address</label>
+</div>
+
+<div class="input-group">
+  <textarea id="message" required></textarea>
+  <label>Your Message</label>
+</div>
+
+<button type="submit" class="send-btn">Send Message</button>
+
+</form>
+<div id="formMessage" class="form-message"></div>
+</section>
+<footer>
+  <div>
+    <h4>Caffique</h4>
+    <p>Luxury Coffee House</p>
+    <p>Crafted with passion & elegance.</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p><a href="index.html">Home</a></p>
+    <p><a href="menu.html">Menu</a></p>
+    <p><a href="reserve.html">Reservation</a></p>
+    <p><a href="contact.html">Contact</a></p>
+  </div>
+
+  <div>
+    <h4>Contact</h4>
+    <p>Mumbai, India</p>
+    <p>+91 90000 00000</p>
+    <p>hello@caffique.com</p>
+  </div>
+</footer>
+<div class="cursor-glow"></div>
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+document.getElementById("authArea").innerHTML = `
+<div class="welcome-box">
+
+<a href="index.html" class="home-btn">Home</a>
+
+<span>Welcome, ${user.name}</span>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+`;
+}
+
+function logout(){
+localStorage.removeItem("user");
+window.location.reload();
+}
+</script>
+ <script>
+const glow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function moveGlow() {
+  glow.style.left = mouseX + "px";
+  glow.style.top = mouseY + "px";
+  requestAnimationFrame(moveGlow);
+}
+
+moveGlow();
+</script>
+<div id="chatbot-container"></div>
+
+<script>
+fetch("chatbot.html")
+.then(res=>res.text())
+.then(data=>{
+document.getElementById("chatbot-container").innerHTML = data;
+});
+</script>
+
+<script src="chatbot.js"></script>
+<script>
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  try{
+    const res = await fetch("/api/contact",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({name,email,message})
+    });
+
+    const data = await res.json();
+
+    const msgBox = document.getElementById("formMessage");
+
+msgBox.style.display = "block";
+msgBox.className = "form-message success";
+msgBox.innerText = "✅ " + data.message;
+
+    form.reset();
+
+  } catch(err){
+    const msgBox = document.getElementById("formMessage");
+
+msgBox.style.display = "block";
+msgBox.className = "form-message error";
+msgBox.innerText = "❌ Error sending message";
+  }
+  setTimeout(() => {
+  msgBox.style.display = "none";
+}, 4000);
+});
+</script>
+</body>
+</html>

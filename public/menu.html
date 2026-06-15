@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Café Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<header>
+<div class="auth-left" id="authArea">
+<a href="index.html">Home</a>
+<a href="login.html" id="headerLogin">Login</a>
+<a href="signup.html" id="headerSignup">Sign Up</a>
+</div>
+
+<div class="brand-center">Caffique</div>
+
+<div class="logo-cart">
+<div class="logo-right">
+<img src="photo/logo.png" alt="Caffique Logo" />
+</div>
+
+<div class="cart-icon" onclick="toggleCart()">
+🛒 <span id="cartCount">0</span>
+</div>
+
+</div>
+</header>
+
+<section class="menu">
+  <h2 class="section-title">Hot Coffee</h2>
+  <div class="carousel-wrapper">
+  <div class="menu-carousel hot-carousel">
+    <div class="coffee-card">
+      <img src="photo/ESPRESSO.png" alt="">
+     <h3>Espresso <span>₹200</span></h3>
+<button class="add-btn" onclick="addToCart('Espresso',200)">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+      <img src="photo/AMERICANO.png" alt="">
+      <h3>Americano <span>₹300</span></h3>
+      <p>Smooth espresso with hot water.</p>
+      <button class="add-btn" onclick="addToCart('Americano',300)">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+      <img src="photo/LATTE.png" alt="">
+      <h3>Latte <span>₹400</span></h3>
+      <p>Creamy milk with espresso.</p>
+      <button class="add-btn" onclick="addToCart('Latte',400)">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+      <img src="photo/CUPPACCNIO.png" alt="">
+      <h3>Cappuccino <span>₹350</span></h3>
+      <p>Rich foam and chocolate notes.</p>
+      <button class="add-btn" onclick="addToCart('Cappuccino',350)">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+  <img src="photo/white.png" alt="">
+  <h3>Flat White <span>₹320</span></h3>
+  <p>Smooth microfoam coffee.</p>
+  <button class="add-btn" onclick="addToCart('Flat White',320)">
+    Add to Cart
+  </button>
+</div>
+<div class="coffee-card">
+  <img src="photo/Machito.png" alt="">
+  <h3>Macchiato <span>₹290</span></h3>
+  <p>Espresso with milk foam.</p>
+  <button class="add-btn" onclick="addToCart('Macchiato',290)">
+    Add to Cart
+  </button>
+</div>
+<div class="coffee-card">
+  <img src="photo/Vienna coffee with whipped cream.png" alt="">
+  <h3>Vienna Coffee <span>₹420</span></h3>
+  <p>Hot espresso topped with cream.</p>
+  <button class="add-btn" onclick="addToCart('Vienna Coffee',420)">
+    Add to Cart
+  </button>
+</div>
+ <div class="coffee-card">
+  <img src="photo/Ristretto on rustic wood surface.png" alt="">
+  <h3>Ristretto <span>₹260</span></h3>
+  <p>Short and intense espresso shot.</p>
+  <button class="add-btn" onclick="addToCart('Ristretto',260)">
+    Add to Cart
+  </button>
+</div>
+ <div class="coffee-card">
+  <img src="photo/Cortado.png" alt="">
+  <h3>Cortado <span>₹310</span></h3>
+  <p>Balanced espresso and warm milk.</p>
+  <button class="add-btn" onclick="addToCart('Cortado',310)">
+    Add to Cart
+  </button>
+</div>
+ <div class="coffee-card">
+  <img src="photo/Rich mocha with whipped cream.png" alt="">
+  <h3>Mocha <span>₹380</span></h3>
+  <p>Hot espresso with chocolate and milk.</p>
+  <button class="add-btn" onclick="addToCart('Mocha',380)">
+    Add to Cart
+  </button>
+</div>
+  </div>
+  </div>
+  <h2 class="section-title">Cold Coffee</h2>
+<div class="carousel-wrapper">
+  <div class="menu-carousel cold-carousel">
+   <div class="coffee-card">
+  <img src="photo/AFFOGOTO.png" alt="">
+  <h3>Affogato <span>₹450</span></h3>
+  <p>Espresso over ice cream.</p>
+  <button class="add-btn" onclick="addToCart('Affogato',450)">
+    Add to Cart
+  </button>
+</div>
+    <div class="coffee-card">
+      <img src="photo/COLD BREW.png" alt="">
+      <h3>Cold Brew <span>₹400</span></h3>
+      <p>Slow brewed iced coffee.</p>
+      <button class="add-btn" onclick="addToCart('Cold Brew',400)">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+      <img src="photo/ICED LATTE.png" alt="">
+      <h3>Iced Latte <span>₹350</span></h3>
+      <p>Chilled milk and espresso.</p>
+      <button class="add-btn" onclick="addToCart('Iced Latte',350)"">
+  Add to Cart
+</button>
+    </div>
+    <div class="coffee-card">
+      <img src="photo/FRAPPE.png" alt="">
+      <h3>Frappe <span>₹500</span></h3>
+      <p>Blended iced coffee.</p>
+      <button class="add-btn" onclick="addToCart('Frappe',500)">
+  Add to Cart
+</button>
+</div>
+   <div class="coffee-card">
+  <img src="photo/Iced caramel latte with whipped cream.png" alt="">
+  <h3>Iced Caramel Latte <span>₹420</span></h3>
+  <p>Chilled latte with rich caramel.</p>
+  <button class="add-btn" onclick="addToCart('Iced Caramel Latte',420)">
+    Add to Cart
+  </button>
+</div>
+   <div class="coffee-card">
+  <img src="photo/Iced vanilla coffee delight.png" alt="">
+  <h3>Iced Vanilla Coffee <span>₹380</span></h3>
+  <p>Smooth coffee with vanilla essence.</p>
+  <button class="add-btn" onclick="addToCart('Iced Vanilla Coffee',380)">
+    Add to Cart
+  </button>
+</div>
+   <div class="coffee-card">
+  <img src="photo/Decadent chocolate frappe delight.png" alt="">
+  <h3>Chocolate Frappe <span>₹480</span></h3>
+  <p>Blended coffee with chocolate.</p>
+  <button class="add-btn" onclick="addToCart('Chocolate Frappe',480)">
+    Add to Cart
+  </button>
+</div>
+   <div class="coffee-card">
+  <img src="photo/Hazelnut iced coffee delight.png" alt="">
+  <h3>Hazelnut Iced Coffee <span>₹430</span></h3>
+  <p>Nutty flavored chilled coffee.</p>
+  <button class="add-btn" onclick="addToCart('Hazelnut Iced Coffee',430)">
+    Add to Cart
+  </button>
+</div>
+<div class="coffee-card">
+  <img src="photo/Iced cappuccino with frothy foam.png" alt="">
+  <h3>Iced Cappuccino <span>₹360</span></h3>
+  <p>Cold foam with espresso and milk.</p>
+  <button class="add-btn" onclick="addToCart('Iced Cappuccino',360)">
+    Add to Cart
+  </button>
+</div>
+<div class="coffee-card">
+  <img src="photo/Iced coffee float with chocolate drizzle.png" alt="">
+  <h3>Coffee Float <span>₹450</span></h3>
+  <p>Cold coffee topped with ice cream.</p>
+  <button class="add-btn" onclick="addToCart('Coffee Float',450)">
+    Add to Cart
+  </button>
+</div>
+    </div>
+  </div>
+
+</section>
+
+<section class="bottom-menu">
+
+  <div class="food">
+    <h2>Food</h2>
+    <ul>
+      <li>Chicken Sandwich <span>₹130</span></li>
+      <button class="add-btn" onclick="addToCart('Chicken Sandwich',130)">
+  Add to Cart
+</button>
+      <li>Special Burger <span>₹145</span></li>
+      <button class="add-btn" onclick="addToCart('Special Burger',145)">
+  Add to Cart
+</button>
+      <li>Beef Burger <span>₹105</span></li>
+      <button class="add-btn" onclick="addToCart('Beef Burger',105)">
+  Add to Cart
+</button>
+      <li>Tuna Sandwich <span>₹70</span></li>
+      <button class="add-btn" onclick="addToCart('Tuna Sandwich',70)">
+  Add to Cart
+</button>
+    </ul>
+  </div>
+
+  <div class="dessert">
+    <h2>Dessert</h2>
+    <ul>
+      <li>Chocolate Waffle <span>₹150</span></li>
+         <button class="add-btn" onclick="addToCart('Chocolate Waffle',150)">
+  Add to Cart
+</button>
+      <li>Strawberry Cake <span>₹120</span> </li>
+      <button class="add-btn" onclick="addToCart('Strawberry Cake',120)">
+  Add to Cart
+</button>
+      <li>Ice Cream <span>₹90</span></li><button class="add-btn" onclick="addToCart('Ice Cream',90)">
+  Add to Cart
+</button>
+      <li>Chocolate Pudding <span>₹80</span> </li><button class="add-btn" onclick="addToCart('Chocolate Pudding',80)">
+  Add to Cart
+</button>
+    </ul>
+  </div>
+
+</section>
+
+<footer>
+  <div>
+    <h4>Caffique</h4>
+    <p>Luxury Coffee House</p>
+    <p>Crafted with passion & elegance.</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p><a href="index.html">Home</a></p>
+    <p><a href="menu.html">Menu</a></p>
+    <p><a href="reserve.html">Reservation</a></p>
+    <p><a href="contact.html">Contact</a></p>
+  </div>
+
+  <div>
+    <h4>Contact</h4>
+    <p>Mumbai, India</p>
+    <p>+91 90000 00000</p>
+    <p>hello@caffique.com</p>
+  </div>
+</footer>
+<!-- ================= CART PANEL ================= -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Your Cart ☕</h3>
+    <button onclick="toggleCart()">✖</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-footer">
+    <h4>Total: ₹<span id="cartTotal">0</span></h4>
+    <button class="checkout-btn" onclick="goToCheckout()">
+  Checkout
+</button>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+<script>
+// ================= TOAST =================
+let toastTimeout; // 🔥 GLOBAL
+
+function showToast(message, type = "success") {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+
+  toast.innerText = message;
+
+  // reset classes
+  toast.classList.remove("show", "success", "error");
+
+  // force reflow (important)
+  void toast.offsetWidth;
+
+  // apply new classes
+  toast.classList.add("show", type);
+
+  // 🔥 CLEAR OLD TIMER
+  if (toastTimeout) clearTimeout(toastTimeout);
+
+  // 🔥 SET NEW TIMER
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+// ================= TOGGLE CART =================
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("active");
+}
+
+// ================= ADD TO CART =================
+async function addToCart(name, price) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    showToast("Please login to add items", "error");
+    return;
+  }
+
+  try {
+   const res = await fetch("http://localhost:5000/api/cart/add", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    userId: user.id,
+    name,
+    price
+  })
+});
+
+const data = await res.json();   // ✅ ADD THIS
+updateCartUI(data);              // ✅ ADD THIS
+
+showToast("Item added to cart");
+
+  } catch (err) {
+    console.error(err);
+    showToast("Error adding item", "error");
+  }
+}
+// ================= UPDATE CART UI =================
+function updateCartUI(cart) {
+  const cartItems = document.getElementById("cartItems");
+  const cartTotal = document.getElementById("cartTotal");
+  const cartCount = document.getElementById("cartCount");
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  if (!cart.items || cart.items.length === 0) {
+    cartItems.innerHTML = "<p>Your cart is empty</p>";
+    cartTotal.innerText = 0;
+    cartCount.innerText = 0;
+    return;
+  }
+
+  cart.items.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    count += item.quantity;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        
+        <div class="cart-info">
+          <p>${item.name}</p>
+          <span>₹${item.price}</span>
+        </div>
+
+        <div class="cart-controls">
+          <button onclick="updateQuantity('${item.name}','decrease')">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="updateQuantity('${item.name}','increase')">+</button>
+        </div>
+
+        <div class="cart-price">
+          ₹${itemTotal}
+        </div>
+
+        <button class="remove-btn" onclick="removeItem('${item.name}')">
+          ✕
+        </button>
+
+      </div>
+    `;
+  });
+
+  cartTotal.innerText = total;
+  cartCount.innerText = count;
+}
+// ================= UPDATE QUANTITY =================
+async function updateQuantity(name, action) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const res = await fetch("http://localhost:5000/api/cart/update", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userId: user.id,
+      name,
+      action
+    })
+  });
+
+  const data = await res.json(); // ✅ GET UPDATED CART
+
+  updateCartUI(data); // ✅ UPDATE UI
+
+  showToast("Cart updated"); // ✅ SHOW TOAST
+}
+
+// ================= REMOVE ITEM =================
+async function removeItem(name) {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const res = await fetch("http://localhost:5000/api/cart/remove", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userId: user.id,
+      name
+    })
+  });
+
+  const data = await res.json();
+
+  updateCartUI(data); // ✅ UPDATE UI
+
+  showToast("Item removed"); // ✅ TOAST
+}
+
+// ================= LOAD CART =================
+async function loadCart() {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) return;
+
+  const response = await fetch(`http://localhost:5000/api/cart/${user.id}`);
+  const cart = await response.json();
+
+  const cartItems = document.getElementById("cartItems");
+  const cartTotal = document.getElementById("cartTotal");
+  const cartCount = document.getElementById("cartCount");
+
+  cartItems.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  if (!cart.items || cart.items.length === 0) {
+    cartItems.innerHTML =
+      "<p class='empty-cart'>Your cart is empty</p>";
+    cartTotal.innerText = 0;
+    cartCount.innerText = 0;
+    return;
+  }
+
+  cart.items.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    count += item.quantity;
+
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <div class="cart-info">
+          <p>${item.name}</p>
+          <span>₹${item.price}</span>
+        </div>
+
+        <div class="cart-controls">
+          <button onclick="updateQuantity('${item.name}','decrease')">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="updateQuantity('${item.name}','increase')">+</button>
+        </div>
+
+        <div class="cart-price">
+          ₹${itemTotal}
+        </div>
+
+        <button class="remove-btn" onclick="removeItem('${item.name}')">
+          ✕
+        </button>
+      </div>
+    `;
+  });
+
+  cartTotal.innerText = total;
+  cartCount.innerText = count;
+}
+
+// ================= CHECKOUT =================
+function goToCheckout() {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    showToast("Please login to continue", "error");
+    return;
+  }
+
+  window.location.href = "checkout.html";
+}
+
+loadCart();
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".coffee-card");
+
+  cards.forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = (y - centerY) / 15;
+      const rotateY = (centerX - x) / 15;
+
+      card.style.transform = `
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(1.05)
+      `;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+  });
+});
+// ===== CAROUSEL =====
+document.querySelectorAll(".menu-carousel").forEach(carousel => {
+
+  let cards = Array.from(carousel.children);
+
+  // clone for infinite loop
+  const firstClones = cards.map(card => card.cloneNode(true));
+  const lastClones = cards.map(card => card.cloneNode(true));
+
+  firstClones.forEach(clone => carousel.appendChild(clone));
+  lastClones.reverse().forEach(clone => carousel.insertBefore(clone, carousel.firstChild));
+
+  let allCards = carousel.querySelectorAll(".coffee-card");
+
+  let index = cards.length; // start from original set
+
+  const cardWidth = allCards[0].offsetWidth + 40;
+
+  function updateActive() {
+    allCards.forEach(c => c.classList.remove("active"));
+    allCards[index].classList.add("active");
+  }
+
+  function updateCarousel(smooth = true) {
+    carousel.style.transition = smooth ? "transform 0.4s ease" : "none";
+    carousel.style.transform = `translateX(calc(50% - ${index * cardWidth + cardWidth/2}px))`;
+    updateActive();
+  }
+
+  updateCarousel(false);
+
+  function moveNext() {
+    index++;
+    updateCarousel(true);
+
+    if (index >= allCards.length - cards.length) {
+      setTimeout(() => {
+        index = cards.length;
+        updateCarousel(false);
+      }, 400);
+    }
+  }
+
+  function movePrev() {
+    index--;
+    updateCarousel(true);
+
+    if (index < cards.length) {
+      setTimeout(() => {
+        index = allCards.length - cards.length * 2;
+        updateCarousel(false);
+      }, 400);
+    }
+  }
+
+  // click navigation
+  allCards.forEach((card, i) => {
+    card.addEventListener("click", () => {
+      if (i > index) moveNext();
+      else if (i < index) movePrev();
+    });
+  });
+
+});
+
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+document.getElementById("authArea").innerHTML = `
+<div class="welcome-box">
+
+<a href="index.html" class="home-btn">Home</a>
+
+<span>Welcome, ${user.name}</span>
+
+<a href="#" onclick="logout()">Logout</a>
+
+</div>
+`;
+}
+
+function logout(){
+localStorage.removeItem("user");
+window.location.reload();
+}
+
+
+</script>
+
+<!-- ================= TOAST MESSAGE ================= -->
+ <div class="cursor-glow"></div>
+ <script>
+const glow = document.querySelector(".cursor-glow");
+
+let mouseX = 0;
+let mouseY = 0;
+
+document.addEventListener("mousemove", function(e) {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function moveGlow() {
+  glow.style.left = mouseX + "px";
+  glow.style.top = mouseY + "px";
+  requestAnimationFrame(moveGlow);
+}
+
+moveGlow();
+</script>
+<div id="chatbot-container"></div>
+
+<script>
+fetch("chatbot.html")
+.then(res=>res.text())
+.then(data=>{
+document.getElementById("chatbot-container").innerHTML = data;
+});
+</script>
+
+<script src="chatbot.js"></script>
+</body>
+</html>
